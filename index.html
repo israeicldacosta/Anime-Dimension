@@ -15,6 +15,8 @@ button:focus-visible{outline:3px solid #f0d77e;outline-offset:3px}
 .pixel-menu{padding-top:max(22px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom))}
 @media(max-width:650px){header{padding:15px 10px 12px}main{width:100%;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{position:relative;z-index:2}.tabs button{min-height:48px}.panel{overflow-wrap:anywhere}.row button{min-width:0}.menu-inner{padding:8px 4px}.menu-sub{margin-bottom:20px}}
 @media(orientation:landscape) and (max-height:500px){.pixel-menu{align-items:flex-start}.menu-inner{max-width:620px}.menu-flames{font-size:30px}.menu-logo{font-size:42px;margin:5px}.menu-sub{margin-bottom:10px}.menu-grid{grid-template-columns:repeat(4,1fr);max-width:600px}.menu-choice{min-height:95px}.menu-icon{width:58px;height:58px;font-size:34px}}
+/* FIX: the menu overlay must actually disappear after Play */
+.pixel-menu.hidden{display:none!important;visibility:hidden!important;pointer-events:none!important}
 /* Pixel RPG menu + responsive touch layout */
 .pixel-menu{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:auto;padding:22px 12px;background:repeating-linear-gradient(90deg,#171b1d 0 12px,#303638 12px 18px,#101315 18px 30px);image-rendering:pixelated}
 .pixel-menu:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 18%,#3b4142 18% 21%,transparent 21% 24%);opacity:.65}
@@ -57,7 +59,7 @@ body:has(.pixel-menu:not(.hidden)){overflow:hidden}header{background:linear-grad
 <div id="notice" role="status"></div>
 </main></div>
 <script>
-function startGame(){$('pixelMenu').classList.add('hidden');$('gameShell').classList.add('started');tab('home')}
+function startGame(){const menu=$('pixelMenu');const game=$('gameShell');menu.classList.add('hidden');game.classList.add('started');tab('home');window.scrollTo(0,0)}
 function openMenuPanel(which){const info={ranking:'Seu recorde atual: '+(state.record||0)+' waves no Castelo Infinito.',badges:'Conquistas e recompensas estão na aba Missões.',about:'Anime Dimension: Infinite Realms — RPG de exploração, invocação e batalhas em pixel art.'};$('menuInfo').textContent=info[which]||'Prepare-se para explorar!'}
 
 const fresh=()=>({gems:500,dimension:1,wave:1,tower:0,record:0,damage:10,health:100,defense:0,luck:0,level:1,xp:0,collectedTiles:[],gear:[],playerClass:'Espadachim',classChosen:false,freeRoll:true,heroes:[{name:'Aventureiro',rarity:'Comum',power:10,equipped:true}],perks:[],abilities:[]});
