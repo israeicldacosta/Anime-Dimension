@@ -1,0 +1,17 @@
+{
+  "name": "anime-dimension-infinite-realms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Anime Dimension pixel RPG Android wrapper",
+  "scripts": {
+    "android:prepare": "mkdir -p www && cp index.html www/index.html",
+    "android:sync": "npm run android:prepare && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/core": "^6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.1"
+  }
+}
