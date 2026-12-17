@@ -1,49 +1,64 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anime Dimension: Infinite Realms</title>
 <style>
-:root{color-scheme:dark;--bg:#090d18;--panel:#141c30;--line:#283653;--cyan:#62e6ff;--gold:#ffd36a;--muted:#9eabc5}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172443,#090d18 65%);color:#f4f7ff;font:16px system-ui,sans-serif;min-height:100vh}
-header{padding:26px 18px;text-align:center;border-bottom:1px solid var(--line)}h1{margin:0;color:var(--cyan);letter-spacing:2px;font-size:clamp(22px,5vw,38px)}header p{color:var(--muted);margin:8px 0 0}
-main{max-width:1000px;margin:24px auto;padding:0 16px}.stats,.tabs,.grid{display:grid;gap:12px}.stats{grid-template-columns:repeat(3,1fr)}.panel{background:#141c30eF;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 35px #0005}.stat{text-align:center}.stat strong{display:block;color:var(--gold);font-size:24px}.tabs{grid-template-columns:repeat(3,1fr);margin:18px 0}.tabs button,button{background:#202d49;color:white;border:1px solid #3c527a;border-radius:10px;padding:12px;cursor:pointer;font-weight:700}.tabs button.active,button.primary{background:linear-gradient(120deg,#176d91,#493b91);border-color:var(--cyan)}button:disabled{opacity:.45;cursor:not-allowed}.grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.card h3{margin:0 0 8px;color:var(--cyan)}.muted{color:var(--muted)}#notice{min-height:24px;color:var(--gold);margin-top:12px}.hidden{display:none}@media(max-width:560px){.stats{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(2,1fr)}}
-</style>
-</head>
-<body>
-<header><h1>ANIME DIMENSION</h1><p>INFINITE REALMS · Sua jornada começa agora</p></header>
+:root{color-scheme:dark;--bg:#090d18;--panel:#141d32;--line:#2b3c5d;--cyan:#6ceaff;--gold:#ffd36b;--muted:#a5b2cc;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263d70,#090d18 65%);color:#f4f7ff;font:15px system-ui,sans-serif;min-height:100vh}header{text-align:center;padding:25px 14px 18px;border-bottom:1px solid var(--line)}h1{margin:0;color:var(--cyan);letter-spacing:2px;font-size:clamp(23px,5vw,38px)}header p,.muted{color:var(--muted)}main{max-width:1100px;margin:20px auto;padding:0 14px}.stats,.grid,.tabs{display:grid;gap:11px}.stats{grid-template-columns:repeat(4,1fr)}.panel{background:#141d32ed;border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 12px 30px #0004}.stat{text-align:center;color:var(--muted);font-size:13px}.stat strong{display:block;color:var(--gold);font-size:23px}.tabs{grid-template-columns:repeat(4,1fr);margin:15px 0}.tabs button,button{background:#202e4b;color:#fff;border:1px solid #40577e;border-radius:10px;padding:11px 13px;font-weight:700;cursor:pointer}.tabs button.active,button.primary{background:linear-gradient(120deg,#126e8d,#51409b);border-color:var(--cyan)}button:disabled{opacity:.4;cursor:not-allowed}.grid{grid-template-columns:repeat(auto-fit,minmax(205px,1fr))}.hero h3{margin:0 0 5px;color:var(--cyan)}.rarity{font-size:12px;color:var(--gold);font-weight:800;text-transform:uppercase}.hidden{display:none!important}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.bar{height:10px;background:#283652;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#48c9e9,#a08aff);width:100%}#notice{color:var(--gold);min-height:25px;padding:8px 2px}.power-choice{min-height:75px}.danger{border-color:#844353;color:#ff9ba9}.small{font-size:12px;color:var(--muted)}@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.tabs{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<header><h1>ANIME DIMENSION</h1><p>INFINITE REALMS · Conquiste dimensões. Reúna lendas. Torne-se infinito.</p></header>
 <main>
-<section class="stats">
-<div class="panel stat">Gemas<strong id="gems">500</strong></div>
-<div class="panel stat">Poder<strong id="power">10</strong></div>
-<div class="panel stat">Dimensão<strong id="dimension">1</strong></div>
-</section>
+<div class="stats">
+<div class="panel stat">💎 GEMAS<strong id="gems">0</strong></div><div class="panel stat">⚔️ PODER<strong id="power">0</strong></div><div class="panel stat">🌌 DIMENSÃO<strong id="dimension">1</strong></div><div class="panel stat">🧑‍🤝‍🧑 EQUIPE<strong id="teamCount">1/5</strong></div>
+</div>
 <nav class="tabs">
-<button class="active" data-tab="base">Base</button><button data-tab="summon">Invocar</button><button data-tab="team">Equipe</button><button data-tab="story">História</button><button data-tab="tower">Castelo Infinito</button><button data-tab="upgrades">Melhorias</button>
+<button class="active" data-tab="home">Base</button><button data-tab="gacha">Invocação</button><button data-tab="team">Equipe</button><button data-tab="story">História</button><button data-tab="tower">Castelo AFK</button><button data-tab="upgrades">Melhorias</button><button data-tab="dungeon">Dungeons</button><button data-tab="perks">Perks</button>
 </nav>
-<section id="base" class="panel"><h2>Bem-vindo, viajante!</h2><p class="muted">Reúna heróis, atravesse dimensões e conquiste os reinos infinitos.</p><div class="grid"><article class="panel card"><h3>Invocação</h3><p>Use gemas para encontrar novos aliados.</p><button class="primary" onclick="showTab('summon')">Abrir invocações</button></article><article class="panel card"><h3>Modo História</h3><p>Enfrente ondas e desbloqueie poderes.</p><button onclick="showTab('story')">Continuar jornada</button></article><article class="panel card"><h3>Castelo Infinito</h3><p>Supere waves cada vez mais difíceis.</p><button onclick="showTab('tower')">Entrar no castelo</button></article></div></section>
-<section id="summon" class="panel hidden"><h2>Portal de Invocação</h2><p class="muted">Cada invocação custa 100 gemas.</p><button class="primary" onclick="summon()">Invocar personagem · 100 💎</button><div id="summonResult"></div></section>
-<section id="team" class="panel hidden"><h2>Sua Equipe</h2><p>Personagens obtidos: <strong id="owned">1</strong></p><div id="roster" class="grid"></div></section>
-<section id="story" class="panel hidden"><h2>Modo História</h2><p>Wave atual: <strong id="wave">1</strong></p><p class="muted">Derrote inimigos para ganhar gemas e avançar pelas dimensões.</p><button class="primary" onclick="fight()">Lutar contra a wave</button></section>
-<section id="tower" class="panel hidden"><h2>Castelo Infinito</h2><p>Recorde de waves: <strong id="record">0</strong></p><button class="primary" onclick="towerFight()">Enfrentar próxima wave</button></section>
-<section id="upgrades" class="panel hidden"><h2>Melhorias permanentes</h2><p>Dano atual: <strong id="damage">10</strong></p><button class="primary" onclick="upgrade()">Aumentar dano · 150 💎</button></section>
+<section id="home" class="panel"><h2>Portal Central</h2><p class="muted">Uma ruptura entre mundos está se expandindo. Monte sua equipe e descubra o que existe além de cada dimensão.</p><div class="grid">
+<article class="panel"><h3>Portal de heróis</h3><p class="muted">Invocações de personagens de várias raridades.</p><button onclick="tab('gacha')">Invocar heróis</button></article>
+<article class="panel"><h3>Modo História</h3><p class="muted">Derrote ondas e escolha novas habilidades.</p><button onclick="tab('story')">Continuar aventura</button></article>
+<article class="panel"><h3>Castelo Infinito</h3><p class="muted">Avance em ondas e ative o farm automático.</p><button onclick="tab('tower')">Entrar no castelo</button></article>
+</div><p class="small">Seu progresso fica salvo neste navegador. Para não perder seus dados, não limpe os dados do site.</p></section>
+<section id="gacha" class="panel hidden"><h2>Portal de Invocação</h2><p class="muted">Seu primeiro giro de personagem é grátis. Depois, cada giro custa 100 gemas.</p><div class="row"><button class="primary" onclick="rollHero()">✦ Invocar personagem</button><button onclick="rollPerk()">✧ Invocar perk · 50 💎</button></div><div id="gachaResult" class="panel power-choice" style="margin-top:12px">O portal aguarda sua escolha...</div></section>
+<section id="team" class="panel hidden"><h2>Heróis e equipe</h2><p class="muted">Inventário: até 30 personagens · Equipe: até 5. Equipe os heróis mais fortes.</p><div id="heroes" class="grid"></div></section>
+<section id="story" class="panel hidden"><h2>Campanha dimensional</h2><p>Dimensão <b id="storyDim">1</b> · Wave <b id="storyWave">1</b></p><p class="muted">Os inimigos ficam mais fortes a cada onda. Vença para receber gemas e escolher uma habilidade.</p><div class="panel"><div class="row"><span>❤️ Vida do inimigo</span><b id="enemyHp">30</b></div><div class="bar"><span id="enemyBar"></span></div></div><button class="primary" onclick="storyFight()">⚔️ Enfrentar inimigo</button><div id="powerChoices" class="grid" style="margin-top:12px"></div></section>
+<section id="tower" class="panel hidden"><h2>Castelo Infinito</h2><p>Wave atual: <b id="towerWave">0</b> · Recorde: <b id="record">0</b></p><p class="muted">O modo AFK avança automaticamente enquanto esta página estiver aberta.</p><div class="row"><button class="primary" id="afkButton" onclick="toggleAfk()">▶ Iniciar farm AFK</button><button onclick="towerStep()">Avançar uma wave</button></div><p id="afkStatus" class="small">Farm automático desligado.</p></section>
+<section id="upgrades" class="panel hidden"><h2>Treinamento permanente</h2><p class="muted">Melhorias que fortalecem todas as suas batalhas.</p><div id="upgradeList" class="grid"></div></section>
+<section id="dungeon" class="panel hidden"><h2>Dungeons dimensionais</h2><p class="muted">Desafios especiais com recompensas maiores. Cada entrada custa 40 gemas.</p><button class="primary" onclick="dungeonRun()">Explorar dungeon · 40 💎</button><div id="dungeonResult"></div></section>
+<section id="perks" class="panel hidden"><h2>Perks equipados</h2><p class="muted">Perks concedem bônus passivos. Gire no portal para conseguir novos efeitos.</p><div id="perkList" class="grid"></div></section>
 <div id="notice" role="status"></div>
 </main>
 <script>
-const state=JSON.parse(localStorage.getItem('animeDimensionSave')||'null')||{gems:500,power:10,dimension:1,wave:1,record:0,damage:10,heroes:['Aventureiro']};
-const $=id=>document.getElementById(id);
-function save(){localStorage.setItem('animeDimensionSave',JSON.stringify(state));render()}
-function render(){$('gems').textContent=state.gems;$('power').textContent=state.power;$('dimension').textContent=state.dimension;$('wave').textContent=state.wave;$('record').textContent=state.record;$('damage').textContent=state.damage;$('owned').textContent=state.heroes.length;$('roster').innerHTML=state.heroes.map((h,i)=>'<article class="panel card"><h3>'+h+'</h3><p class="muted">Aliado #'+(i+1)+'</p></article>').join('')}
-function showTab(id){document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!==id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
-const names=['Guardião Solar','Ninja Nebular','Espadachim Lunar','Maga Estelar','Titã do Vazio'];
-function notify(t){$('notice').textContent=t}
-function summon(){if(state.gems<100)return notify('Gemas insuficientes!');state.gems-=100;const h=names[Math.floor(Math.random()*names.length)];state.heroes.push(h);$('summonResult').textContent='Você invocou: '+h+'!';notify('Novo aliado recrutado!');save()}
-function fight(){state.gems+=25;state.wave++;if(state.wave%5===0)state.dimension++;notify('Vitória! +25 gemas.');save()}
-function towerFight(){state.record++;state.gems+=15;notify('Wave superada! +15 gemas.');save()}
-function upgrade(){if(state.gems<150)return notify('Gemas insuficientes!');state.gems-=150;state.damage+=5;state.power+=5;notify('Dano aumentado permanentemente!');save()}
+const fresh=()=>({gems:500,dimension:1,wave:1,tower:0,record:0,damage:10,health:100,defense:0,luck:0,freeRoll:true,heroes:[{name:'Aventureiro',rarity:'Comum',power:10,equipped:true}],perks:[],abilities:[]});
+let state;try{state=JSON.parse(localStorage.getItem('animeDimensionSaveV2'))||fresh()}catch{state=fresh()}
+const $=id=>document.getElementById(id);let afk=null;
+const heroPool=[['Espadachim Lunar','Raro',24,35],['Ninja Nebular','Épico',42,25],['Maga Estelar','Lendário',75,17],['Guardião Solar','Mítico',125,10],['Titã do Vazio','Divino',210,6],['Arconte Infinito','Secreto',400,2],['Aprendiz','Comum',12,5]];
+const perkPool=[['Fúria','Dano +10%',10],['Vitalidade','Vida +15%',15],['Fortuna','Sorte +5%',5],['Barreira','Defesa +8%',8]];
+function save(){localStorage.setItem('animeDimensionSaveV2',JSON.stringify(state));render()}
+function note(t){$('notice').textContent=t}
+function tab(id){document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!==id));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function totalPower(){return state.damage+state.heroes.filter(h=>h.equipped).reduce((n,h)=>n+h.power,0)+state.abilities.reduce((n,a)=>n+a.bonus,0)}
+function render(){
+$('gems').textContent=state.gems;$('power').textContent=totalPower();$('dimension').textContent=state.dimension;$('teamCount').textContent=state.heroes.filter(h=>h.equipped).length+'/5';
+$('storyDim').textContent=state.dimension;$('storyWave').textContent=state.wave;$('enemyHp').textContent=enemyHp();$('enemyBar').style.width=Math.max(0,100*enemyHp()/enemyMax())+'%';
+$('towerWave').textContent=state.tower;$('record').textContent=state.record;
+$('heroes').innerHTML=state.heroes.map((h,i)=>'<article class="panel hero"><div class="rarity">'+h.rarity+'</div><h3>'+h.name+'</h3><p>⚔️ Poder: '+h.power+'</p><div class="row"><button onclick="equip('+i+')">'+(h.equipped?'Na equipe':'Equipar')+'</button><button class="danger" onclick="sell('+i+')">Vender · '+sellValue(h)+' 💎</button></div></article>').join('');
+$('perkList').innerHTML=state.perks.length?state.perks.map(p=>'<article class="panel"><div class="rarity">PERK</div><h3>'+p.name+'</h3><p>'+p.desc+'</p></article>').join(''):'<p class="muted">Nenhum perk ainda. Faça uma invocação para começar.</p>';
+$('upgradeList').innerHTML=[['damage','Dano','Aumenta seu poder de ataque.',100,5],['health','Vida','Aumenta sua vida máxima.',100,20],['defense','Defesa','Reduz o dano recebido.',120,2],['luck','Sorte','Melhora suas chances no portal.',180,1]].map(([key,name,desc,cost,amount])=>'<article class="panel"><h3>'+name+' · '+state[key]+'</h3><p class="muted">'+desc+'</p><button onclick="buyUpgrade(\''+key+'\','+cost+','+amount+')">Melhorar · '+cost+' 💎</button></article>').join('');
+}
+function rollHero(){if(!state.freeRoll&&state.gems<100)return note('Gemas insuficientes!');if(!state.freeRoll)state.gems-=100;if(state.heroes.length>=30){note('Inventário cheio! Venda um personagem.');return}state.freeRoll=false;let r=Math.random()*100,chosen=heroPool.find(x=>(r-=x[3])<0)||heroPool[0];let h={name:chosen[0],rarity:chosen[1],power:chosen[2],equipped:false};state.heroes.push(h);$('gachaResult').innerHTML='<h3>'+h.name+'</h3><div class="rarity">'+h.rarity+'</div><p>⚔️ Poder '+h.power+'</p>';note('Novo personagem invocado!');save()}
+function rollPerk(){if(state.gems<50)return note('Gemas insuficientes!');state.gems-=50;let p=perkPool[Math.floor(Math.random()*perkPool.length)];state.perks.push({name:p[0],desc:p[1]});$('gachaResult').innerHTML='<h3>Perk: '+p[0]+'</h3><p>'+p[1]+'</p>';note('Novo perk obtido!');save()}
+function equip(i){let h=state.heroes[i];if(h.equipped){note('Este herói já está equipado.');return}if(state.heroes.filter(x=>x.equipped).length>=5)return note('Sua equipe já tem 5 personagens.');h.equipped=true;save();note(h.name+' entrou na equipe.')}
+function sellValue(h){return Math.max(5,Math.floor(h.power/2))}
+function sell(i){let h=state.heroes[i];if(h.equipped)return note('Desequipe o personagem antes de vendê-lo.');if(state.heroes.length===1)return note('Você precisa manter pelo menos um personagem.');state.gems+=sellValue(h);state.heroes.splice(i,1);save();note('Personagem vendido por gemas.')}
+function enemyMax(){return 30+state.wave*18+state.dimension*25}function enemyHp(){return Math.max(0,enemyMax()-((state.wave-1)%1)*0)}
+function storyFight(){let strength=totalPower()+state.perks.length*3;if(strength<enemyMax()/4)return note('Seu poder está baixo. Melhore sua equipe antes de lutar.');state.gems+=20+state.dimension*5;state.wave++;if(state.wave>10){state.wave=1;state.dimension++}let options=[['Golpe devastador',8],['Energia vital',5],['Ruptura dimensional',12]];$('powerChoices').innerHTML='<h3>Vitória! Escolha uma habilidade:</h3>'+options.map((a,i)=>'<button class="power-choice" onclick="chooseAbility('+i+')">'+a[0]+'<br><span class="small">Bônus de poder +'+a[1]+'</span></button>').join('');note('Você venceu e ganhou gemas. Escolha seu poder!');save()}
+function chooseAbility(i){let a=[['Golpe devastador',8],['Energia vital',5],['Ruptura dimensional',12]][i];state.abilities.push({name:a[0],bonus:a[1]});$('powerChoices').innerHTML='';save();note('Habilidade adquirida: '+a[0])}
+function towerStep(){state.tower++;state.record=Math.max(state.record,state.tower);state.gems+=10+Math.floor(state.tower/3);save();note('Wave do castelo concluída!')}
+function toggleAfk(){if(afk){clearInterval(afk);afk=null;$('afkButton').textContent='▶ Iniciar farm AFK';$('afkStatus').textContent='Farm automático desligado.'}else{afk=setInterval(()=>{towerStep();$('afkStatus').textContent='Farm ativo · última recompensa recebida.'},4000);$('afkButton').textContent='Ⅱ Parar farm AFK';$('afkStatus').textContent='Farm ativo: uma wave a cada 4 segundos.'}}
+function buyUpgrade(key,cost,amount){if(state.gems<cost)return note('Gemas insuficientes!');state.gems-=cost;state[key]+=amount;save();note('Melhoria comprada!')}
+function dungeonRun(){if(state.gems<40)return note('Você precisa de 40 gemas.');state.gems-=40;let reward=65+state.dimension*12;state.gems+=reward;state.damage+=2;$('dungeonResult').innerHTML='<p>Dungeon concluída! Recompensa: '+reward+' gemas e +2 dano.</p>';save()}
 render();
-</script>
-</body>
-</html>
+</script></body></html>
