@@ -1,0 +1,11 @@
+{
+  "appId": "com.israel.animedimension",
+  "appName": "Anime Dimension",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
