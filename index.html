@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anime Dimension: Infinite Realms</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#141c30;--line:#283653;--cyan:#62e6ff;--gold:#ffd36a;--muted:#9eabc5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172443,#090d18 65%);color:#f4f7ff;font:16px system-ui,sans-serif;min-height:100vh}
+header{padding:26px 18px;text-align:center;border-bottom:1px solid var(--line)}h1{margin:0;color:var(--cyan);letter-spacing:2px;font-size:clamp(22px,5vw,38px)}header p{color:var(--muted);margin:8px 0 0}
+main{max-width:1000px;margin:24px auto;padding:0 16px}.stats,.tabs,.grid{display:grid;gap:12px}.stats{grid-template-columns:repeat(3,1fr)}.panel{background:#141c30eF;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 35px #0005}.stat{text-align:center}.stat strong{display:block;color:var(--gold);font-size:24px}.tabs{grid-template-columns:repeat(3,1fr);margin:18px 0}.tabs button,button{background:#202d49;color:white;border:1px solid #3c527a;border-radius:10px;padding:12px;cursor:pointer;font-weight:700}.tabs button.active,button.primary{background:linear-gradient(120deg,#176d91,#493b91);border-color:var(--cyan)}button:disabled{opacity:.45;cursor:not-allowed}.grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.card h3{margin:0 0 8px;color:var(--cyan)}.muted{color:var(--muted)}#notice{min-height:24px;color:var(--gold);margin-top:12px}.hidden{display:none}@media(max-width:560px){.stats{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>ANIME DIMENSION</h1><p>INFINITE REALMS · Sua jornada começa agora</p></header>
+<main>
+<section class="stats">
+<div class="panel stat">Gemas<strong id="gems">500</strong></div>
+<div class="panel stat">Poder<strong id="power">10</strong></div>
+<div class="panel stat">Dimensão<strong id="dimension">1</strong></div>
+</section>
+<nav class="tabs">
+<button class="active" data-tab="base">Base</button><button data-tab="summon">Invocar</button><button data-tab="team">Equipe</button><button data-tab="story">História</button><button data-tab="tower">Castelo Infinito</button><button data-tab="upgrades">Melhorias</button>
+</nav>
+<section id="base" class="panel"><h2>Bem-vindo, viajante!</h2><p class="muted">Reúna heróis, atravesse dimensões e conquiste os reinos infinitos.</p><div class="grid"><article class="panel card"><h3>Invocação</h3><p>Use gemas para encontrar novos aliados.</p><button class="primary" onclick="showTab('summon')">Abrir invocações</button></article><article class="panel card"><h3>Modo História</h3><p>Enfrente ondas e desbloqueie poderes.</p><button onclick="showTab('story')">Continuar jornada</button></article><article class="panel card"><h3>Castelo Infinito</h3><p>Supere waves cada vez mais difíceis.</p><button onclick="showTab('tower')">Entrar no castelo</button></article></div></section>
+<section id="summon" class="panel hidden"><h2>Portal de Invocação</h2><p class="muted">Cada invocação custa 100 gemas.</p><button class="primary" onclick="summon()">Invocar personagem · 100 💎</button><div id="summonResult"></div></section>
+<section id="team" class="panel hidden"><h2>Sua Equipe</h2><p>Personagens obtidos: <strong id="owned">1</strong></p><div id="roster" class="grid"></div></section>
+<section id="story" class="panel hidden"><h2>Modo História</h2><p>Wave atual: <strong id="wave">1</strong></p><p class="muted">Derrote inimigos para ganhar gemas e avançar pelas dimensões.</p><button class="primary" onclick="fight()">Lutar contra a wave</button></section>
+<section id="tower" class="panel hidden"><h2>Castelo Infinito</h2><p>Recorde de waves: <strong id="record">0</strong></p><button class="primary" onclick="towerFight()">Enfrentar próxima wave</button></section>
+<section id="upgrades" class="panel hidden"><h2>Melhorias permanentes</h2><p>Dano atual: <strong id="damage">10</strong></p><button class="primary" onclick="upgrade()">Aumentar dano · 150 💎</button></section>
+<div id="notice" role="status"></div>
+</main>
+<script>
+const state=JSON.parse(localStorage.getItem('animeDimensionSave')||'null')||{gems:500,power:10,dimension:1,wave:1,record:0,damage:10,heroes:['Aventureiro']};
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem('animeDimensionSave',JSON.stringify(state));render()}
+function render(){$('gems').textContent=state.gems;$('power').textContent=state.power;$('dimension').textContent=state.dimension;$('wave').textContent=state.wave;$('record').textContent=state.record;$('damage').textContent=state.damage;$('owned').textContent=state.heroes.length;$('roster').innerHTML=state.heroes.map((h,i)=>'<article class="panel card"><h3>'+h+'</h3><p class="muted">Aliado #'+(i+1)+'</p></article>').join('')}
+function showTab(id){document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!==id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+const names=['Guardião Solar','Ninja Nebular','Espadachim Lunar','Maga Estelar','Titã do Vazio'];
+function notify(t){$('notice').textContent=t}
+function summon(){if(state.gems<100)return notify('Gemas insuficientes!');state.gems-=100;const h=names[Math.floor(Math.random()*names.length)];state.heroes.push(h);$('summonResult').textContent='Você invocou: '+h+'!';notify('Novo aliado recrutado!');save()}
+function fight(){state.gems+=25;state.wave++;if(state.wave%5===0)state.dimension++;notify('Vitória! +25 gemas.');save()}
+function towerFight(){state.record++;state.gems+=15;notify('Wave superada! +15 gemas.');save()}
+function upgrade(){if(state.gems<150)return notify('Gemas insuficientes!');state.gems-=150;state.damage+=5;state.power+=5;notify('Dano aumentado permanentemente!');save()}
+render();
+</script>
+</body>
+</html>
